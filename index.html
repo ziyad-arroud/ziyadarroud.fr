@@ -14,7 +14,7 @@
 <meta name="description" content="Ziyad Arroud, élève ingénieur (INSA Lyon, échange à Beihang) : ingénierie, données, business, économie. Stage de fin d'études de 6 mois dès février 2027.">
 <style>
 @font-face{font-family:"Geist";src:url("fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#ffffff,#000000);--alt:light-dark(#f5f5f7,#0c0c0e);--card:light-dark(#ffffff,#161618);--tile:light-dark(#f5f5f7,#1c1c1f);
 --ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#c7c7cc);--mute:light-dark(#6e6e73,#8e8e93);--line:light-dark(#e3e3e8,#2a2a2e);
 --btn:light-dark(#1d1d1f,#f5f5f7);--btnInk:light-dark(#ffffff,#000000);--acc:light-dark(#0066cc,#2997ff);--ok:#30a46c;--wing:light-dark(#e8e8ed,#2c2c30)}
@@ -162,6 +162,26 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .nx-r .btn{justify-content:space-between;width:100%;background:rgba(255,255,255,.04)}
 .nx-r .note{margin-top:2px}
 
+/* projets v3 */
+.pfilt{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.pfilt button{min-height:38px;padding:0 14px;font-size:14.5px;background:transparent;color:var(--mute);border:1px solid var(--line)}
+.pfilt button small{font-size:12.5px;opacity:.7;margin-left:2px}
+.pfilt button:hover{color:var(--ink)}
+.pfilt button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:18px}
+.pc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--alt);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:var(--acc);transform:translateY(-2px)}
+.pc:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pc>i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.pc>i svg{width:17px;height:17px}
+.pc>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pc b{font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.pc .pk{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgrid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+
+@media(max-width:600px){.pfilt{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.pfilt button{flex:none}}
+.way strong{white-space:nowrap}@media(max-width:420px){.way strong{font-size:15px}}
+
 /* parcours v2 */
 .sh{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;line-height:1.4;margin:clamp(40px,5vw,60px) 0 18px}
 .track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
@@ -169,7 +189,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .track li{position:relative;padding-top:32px;display:flex}
 .track li::before{content:"";position:absolute;top:0;left:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);box-sizing:border-box}
 .track li.now::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
-.tc{background:var(--alt);border-radius:22px;padding:24px;width:100%;display:flex;flex-direction:column}
+.tc{background:var(--card);border-radius:22px;padding:24px;width:100%;display:flex;flex-direction:column}
 .tc .top2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .tc .d{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .badge{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
@@ -177,11 +197,11 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tc .dg{font-size:15px;color:var(--ink2);margin-top:2px}
 .tc p{color:var(--mute);margin-top:10px;font-size:15px;line-height:1.5}
 .tc .hl{align-self:flex-start;margin-top:auto;padding-top:16px}
-.tc .hl span{display:inline-flex;font-size:13px;font-weight:500;padding:6px 11px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink2);line-height:1.35}
+.tc .hl span{display:inline-flex;font-size:13px;font-weight:500;padding:6px 11px;border-radius:12px;background:var(--alt);border:1px solid var(--line);color:var(--ink2);line-height:1.35}
 @media(max-width:880px){.track{grid-template-columns:minmax(0,1fr)}.track::before{top:4px;bottom:20px;left:6px;right:auto;width:2px;height:auto}.track li{padding:0 0 0 32px}.track li::before{top:26px;left:0}}
 .xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:980px){.xp{grid-template-columns:minmax(0,1fr)}}
-.xc{background:var(--alt);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+.xc{background:var(--card);border-radius:22px;padding:24px;display:flex;flex-direction:column}
 .xc .xh{display:flex;align-items:center;gap:12px}
 .xc .xh span{display:flex;flex-direction:column;font-size:13.5px;color:var(--mute);line-height:1.35}
 .xc .xh span em{font-style:normal;font-weight:600;color:var(--ink2)}
@@ -192,7 +212,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 @media(max-width:980px){.langs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.lg{background:var(--alt);border-radius:18px;padding:18px 20px}
+.lg{background:var(--card);border-radius:18px;padding:18px 20px}
 .lg>b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
 .lg>span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 .dots{display:flex;gap:5px;margin-top:14px}
@@ -329,33 +349,22 @@ footer.dark{border-top:1px solid #1d2230}
   <span class="status"><b></b><span id="avail">Disponible à partir de février 2027</span></span>
   <h1>Ziyad Arroud</h1>
   <p class="role" data-t="role">Élève ingénieur · INSA Lyon et Beihang (Pékin)</p>
-  <p class="pitch" data-t="pitch">En dernière année d'école d'ingénieurs, en échange à l'université de Beihang à Pékin. Formé à la rigueur de l'ingénierie, curieux d'économie, de données et d'autres cultures, je cherche un stage de fin d'études où relier l'analyse, les chiffres et les clients.</p>
+  <p class="pitch" data-t="pitch">Formé à la rigueur de l'ingénierie et curieux d'économie, je cherche un stage de fin d'études qui relie l'analyse, les chiffres et les clients.</p>
   <div class="cta">
    <a class="btn pri" href="#contact"><span data-t="cta1">Proposer un échange</span></a>
    <a class="btn sec" href="https://www.linkedin.com/in/ziyad-arroud-620525251/" target="_blank" rel="noopener">LinkedIn<svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
    <a class="btn sec" href="#cv"><span data-t="cta3">Mon CV</span></a>
   </div>
-  <div class="meta">
-   <span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="where">Actuellement à Pékin (Chine), de retour en France mi-janvier 2027</span></span>
-   <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17"/></svg><span data-t="langsShort">Français, arabe, anglais, espagnol, mandarin</span></span>
-  </div>
  </div>
- <div class="glance">
-  <span class="kicker" data-t="glK">En un coup d'œil</span>
+ <div class="glance" id="competences">
+  <span class="kicker" data-t="glK">Mes compétences</span>
   <div class="facets" id="facets"></div>
  </div>
 </div></section>
 
-<section class="facts band dark"><div class="wrap">
- <div><strong data-t="f1n">6 mois</strong><span data-t="f1">de stage de fin d'études à partir de février 2027</span></div>
- <div><strong>5</strong><span data-t="f2">langues : français, arabe, anglais, espagnol, mandarin</span></div>
- <div><strong>100 h+</strong><span data-t="f3">de cours donnés en mathématiques et en mécanique</span></div>
- <div><strong data-t="f4n">2 écoles</strong><span data-t="f4">INSA Lyon et Beihang, à Pékin</span></div>
-</div></section>
-
 <section class="band alt" id="recherche"><div class="wrap">
  <h2 data-t="h2a">Ce que je recherche</h2>
- <p class="lead" data-t="leadA">Un premier pas en entreprise qui mène à un vrai poste : un stage exigeant, avec des clients, des chiffres et des décisions, et la perspective d'un CDI.</p>
+ <p class="lead" data-t="leadA">Un stage exigeant, avec des clients, des chiffres et des décisions.</p>
  <div class="keys" id="keys"></div>
  <div class="sub"><h3 data-t="rolesH">Les postes qui m'intéressent</h3><p data-t="rolesP">Un point commun : relier la technique, les chiffres et le client.</p></div>
  <div class="roles" id="roles"></div>
@@ -365,7 +374,6 @@ footer.dark{border-top:1px solid #1d2230}
    <span class="kicker" data-t="k2">Et ensuite</span>
    <h3 data-t="s2t">Un premier emploi en CDI</h3>
    <p data-t="s2p">Je suis ouvert à un CDI à l'issue du stage, à partir de l'été 2027, dans un rôle qui relie la technique et le client.</p>
-   <ol class="steps" id="steps"></ol>
   </div>
   <div class="nx-r">
    <span class="kicker" data-t="cvH">Mes CV</span>
@@ -376,20 +384,15 @@ footer.dark{border-top:1px solid #1d2230}
  </div>
 </div></section>
 
-<section class="band" id="competences"><div class="wrap">
- <h2 data-t="h2b">Ce que j'apporte</h2>
- <p class="lead" data-t="leadB">Une formation d'ingénieur solide, l'habitude d'expliquer et de convaincre, et une vraie curiosité pour l'économie et les autres cultures.</p>
- <div class="skills" id="skills"></div>
-</div></section>
-
-<section class="band alt" id="projets"><div class="wrap">
+<section class="band" id="projets"><div class="wrap">
  <div class="phead"><div><h2 data-t="h2c">Projets</h2>
  <p class="lead" data-t="leadC">De la structure à l'intelligence artificielle : un aperçu de ce sur quoi j'ai travaillé.</p></div>
- <button class="btn pri" type="button" id="openProj"><span data-t="seeProj">Voir les projets et rapports</span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
- <div class="domains" id="domains"></div>
+</div>
+ <div class="pfilt" id="pfilt" role="tablist"></div>
+ <div class="pgrid" id="pgrid"></div>
 </div></section>
 
-<section class="band" id="parcours"><div class="wrap">
+<section class="band alt" id="parcours"><div class="wrap">
  <h2 data-t="h2d">Parcours</h2>
  <p class="lead" data-t="leadD">Une formation d'ingénieur exigeante, complétée par l'entreprise, l'enseignement et la vie associative.</p>
  <h3 class="sh" data-t="edu">Formation</h3>
@@ -407,8 +410,7 @@ footer.dark{border-top:1px solid #1d2230}
   <div>
    <div class="ways">
     <a class="way" href="https://www.linkedin.com/in/ziyad-arroud-620525251/" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-3.5a2 2 0 0 1 4 0v3.5M12 10.5v6"/></svg></span><span><small>LinkedIn</small><strong>Ziyad Arroud</strong></span></a>
-    <div class="way"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><small data-t="w1">E-mail</small><strong>z.arroud100@gmail.com</strong></span><button class="cp" type="button" data-copy="z.arroud100@gmail.com" data-t="copy">Copier</button></div>
-    <div class="way"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 9.5l9-5 9 5-9 5-9-5zM7 11.7V16c3 2.2 7 2.2 10 0v-4.3"/></svg></span><span><small data-t="w2">E-mail professionnel</small><strong>contact@ziyadarroud.fr</strong></span><button class="cp" type="button" data-copy="contact@ziyadarroud.fr" data-t="copy">Copier</button></div>
+    <div class="way"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><span><small data-t="w2">E-mail</small><strong>contact@ziyadarroud.fr</strong></span><button class="cp" type="button" data-copy="contact@ziyadarroud.fr" data-t="copy">Copier</button></div>
     <div class="way"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small data-t="w3">Téléphone et WhatsApp</small><strong>+33 6 16 41 18 55</strong></span><button class="cp" type="button" data-copy="+33616411855" data-t="copy">Copier</button></div>
     <a class="way" href="https://wa.me/33616411855" target="_blank" rel="noopener"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg></span><span><small data-t="w4">Écrire sur WhatsApp</small><strong data-t="w4v">Recommandé pendant mon séjour à Pékin</strong></span></a>
    </div>
@@ -448,7 +450,7 @@ footer.dark{border-top:1px solid #1d2230}
      <a class="btn" id="o-mt" target="_blank" rel="noopener" data-t="oMail">Autre messagerie</a>
      <button class="btn" type="button" id="o-cp" data-t="oCopy">Copier le texte</button>
     </div>
-    <p class="note" data-t="d3">Si rien ne s'ouvre, copiez le texte et envoyez-le à z.arroud100@gmail.com.</p>
+    <p class="note" data-t="d3">Si rien ne s'ouvre, copiez le texte et envoyez-le à contact@ziyadarroud.fr.</p>
    </div>
   </form>
  </div>
@@ -470,12 +472,12 @@ fn&&fn.addEventListener("click",()=>{const t=Date.now();tapN=t-tapT<700?tapN+1:1
 }
 {
 const EN={nav1:"What I'm looking for",nav2:"Skills",nav3:"Projects",nav4:"Background",nav5:"Contact",ctaTop:"Book a call",
-role:"Engineering student · INSA Lyon and Beihang (Beijing)",glK:"At a glance",
-pitch:"Final-year engineering student, currently on exchange at Beihang University in Beijing. Trained in the rigour of engineering and curious about economics, data and other cultures, I'm looking for an end-of-studies internship that brings together analysis, numbers and clients.",
+role:"Engineering student · INSA Lyon and Beihang (Beijing)",glK:"My skills",
+pitch:"Trained in rigorous engineering and curious about economics, I'm looking for an end-of-studies internship that links analysis, numbers and clients.",
 cta1:"Suggest a meeting",cta3:"My CV",langsShort:"French, Arabic, English, Spanish, Mandarin",
 svgK:"INSA Lyon project · 2026",svgT:"Aircraft wing under vibration",svgMode:"Mode 1 · 36.7 Hz",svgTmd:"Tuned mass damper",svgTmd2:"137 mm rod · 11.5 g mass",svgLen:"500 mm model · ANSYS ≈ 85,000 elements",svgFrf:"Response measured with an impact hammer",svgNo:"without damper: peak at 44 Hz",svgYes:"with damper: 33 Hz",
 f1n:"6 months",f1:"end-of-studies internship from February 2027",f2:"languages: French, Arabic, English, Spanish, Mandarin",f3:"of maths and mechanics tutoring given",f4n:"2 schools",f4:"INSA Lyon and Beihang, in Beijing",
-h2a:"What I'm looking for",leadA:"A first step in a company that leads to a real job: a demanding internship with clients, numbers and decisions, and the prospect of a permanent position.",
+h2a:"What I'm looking for",leadA:"A demanding internship with clients, numbers and decisions.",
 k1:"Priority",s1t:"End-of-studies internship · 6 months · from February 2027",r1:"Roles",r2:"Sectors",r3:"Location",r3v:"Paris and Île-de-France first, open to the rest of France",r4:"Framework",r4v:"INSA Lyon internship agreement, engineering degree awarded in 2027",
 k2:"And then",s2t:"A first permanent job",s2p:"I'm open to a permanent contract (CDI) after the internship, from summer 2027, in a role that links engineering and clients.",cv1:"Business engineer CV",cv2:"Analysis & simulation CV",cvNote:"PDF CVs, in French.",
 h2b:"What I bring",leadB:"A solid engineering education, the habit of explaining and persuading, and a genuine curiosity for economics and other cultures.",
@@ -484,17 +486,17 @@ p0k:"INSA Lyon project · team of 4 · February to June 2026",p0t:"Damping the v
 p0a:"damper rod and mass, computed in Python",p0b:"first mode predicted by the ANSYS model of about 85,000 elements",p0c:"the measured resonance peak disappears and splits into two lower peaks",
 h2d:"Background",leadD:"A demanding engineering education, rounded out by work in a company, teaching and student associations.",lgH:"Languages",rolesH:"Roles I'm interested in",rolesP:"What they share: linking engineering, numbers and clients.",cvH:"My CVs",edu:"Education",exp:"Experience and involvement",
 h2e:"Let's talk",leadE:"Pick a slot for a call or a video meeting, or leave me a message. I'll get back to you quickly.",
-w1:"E-mail",w2:"Professional e-mail",w3:"Phone and WhatsApp",w4:"Message on WhatsApp",w4v:"Best while I'm in Beijing",copy:"Copy",
+w1:"E-mail",w2:"E-mail",w3:"Phone and WhatsApp",w4:"Message on WhatsApp",w4v:"Best while I'm in Beijing",copy:"Copy",
 bt:"Suggest a meeting",tyCall:"Call",tyVisio:"Video",tyMsg:"Message",labDay:"Day",labTime:"Time (30 minutes)",labYou:"Your details",
 fName:"Full name",fOrg:"Company or school",fRole:"Position",fMail:"E-mail",fTel:"Phone (for a call)",fMsg:"Message",fMsgP:"Role or topic, link to the job ad, video link…",
-send:"Prepare my request",d1:"Your request is ready.",d2:"It is sent from your own mailbox: choose the one you use.",oMail:"Other mail app",oCopy:"Copy the text",d3:"If nothing opens, copy the text and send it to z.arroud100@gmail.com."};
+send:"Prepare my request",d1:"Your request is ready.",d2:"It is sent from your own mailbox: choose the one you use.",oMail:"Other mail app",oCopy:"Copy the text",d3:"If nothing opens, copy the text and send it to contact@ziyadarroud.fr."};
 const FR={};document.querySelectorAll("[data-t]").forEach(e=>{FR[e.dataset.t]=e.textContent});document.querySelectorAll("[data-tp]").forEach(e=>{FR[e.dataset.tp]=e.placeholder});
 const L=(fr,en)=>({fr,en});
 const FACETS=[
- {ic:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',t:L("Ingénierie","Engineering"),s:L("Calcul, simulation, essais","Analysis, simulation, testing"),p:L("Aile d'avion, banc de rotor, trajectoire Terre-Lune","Aircraft wing, rotor rig, Earth-Moon transfer")},
- {ic:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',t:L("Données et IA","Data & AI"),s:L("Python, PyTorch, MATLAB","Python, PyTorch, MATLAB"),p:L("Agent d'IA par renforcement codé en PyTorch","Reinforcement-learning agent coded in PyTorch")},
- {ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',t:L("Business et clients","Business & clients"),s:L("Écouter, convaincre, expliquer","Listen, persuade, explain"),p:L("Clients chez Audi, sponsors pour EUROAVIA, plus de 100 h de cours donnés","Customers at Audi, sponsors for EUROAVIA, over 100 hours of tutoring")},
- {ic:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17"/>',t:L("Stratégie et finance","Strategy & finance"),s:L("Marchés, investissements, international","Markets, investment, international"),p:L("Études Canon contre ASML, EPR2, dette française et bulle de l'IA","Studies on Canon vs ASML, EPR2, French public debt and the AI bubble")}];
+ {ic:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',t:L("Ingénierie","Engineering"),s:L("Éléments finis (ANSYS, Abaqus), dynamique des structures, essais vibratoires, SolidWorks","Finite elements (ANSYS, Abaqus), structural dynamics, vibration testing, SolidWorks")},
+ {ic:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',t:L("Données et IA","Data & AI"),s:L("Python (SciPy, PyTorch), MATLAB, SQL, optimisation, apprentissage par renforcement","Python (SciPy, PyTorch), MATLAB, SQL, optimisation, reinforcement learning")},
+ {ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',t:L("Business et clients","Business & clients"),s:L("Relation client, prospection de partenaires, pédagogie, travail en équipe","Customer relations, partner prospecting, teaching, teamwork")},
+ {ic:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17"/>',t:L("Économie et finance","Economics & finance"),s:L("Analyse de marchés et d'investissements, macroéconomie, cours d'économie à l'INSA et à Beihang","Market and investment analysis, macroeconomics, economics courses at INSA and Beihang")}];
 const RIC={doc:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/>',time:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',biz:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>',cons:'<path d="M4 19.5h16M7 16v-4M12 16V7.5M17 16v-6.5"/>',fin:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6M15 8h5v5"/>',sim:'<path d="M12 4l8 14H4z"/><path d="M8 11h8M12 4v14M8 11l4 7 4-7"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.3-.7-.7-2.3z"/>',book:'<path d="M4 5.5h5.5A2.5 2.5 0 0 1 12 8v11.5a2 2 0 0 0-2-2H4zM20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11.5a2 2 0 0 1 2-2h6z"/>',team:'<circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 6M17.5 19a5.5 5.5 0 0 0-2.5-4.6"/>'};
 const KEYS=[{ic:"doc",k:L("Contrat","Contract"),v:L("Stage de fin d'études","End-of-studies internship"),s:L("Convention INSA Lyon","INSA Lyon internship agreement")},
  {ic:"time",k:L("Durée","Length"),v:L("6 mois","6 months"),s:L("Diplôme d'ingénieur en 2027","Engineering degree in 2027")},
@@ -512,6 +514,7 @@ const SK=[
  {ic:'',t:L("Économie et finance","Economics & finance"),l:[L("Études de cas : Canon contre ASML, financement des EPR2","Case studies: Canon vs ASML, EPR2 financing"),L("Analyses : dette française, surcapacités chinoises, bulle de l'IA","Analyses: French debt, Chinese overcapacity, the AI bubble"),L("Économie de la mondialisation (INSA Lyon)","Economics of globalisation (INSA Lyon)"),L("Économie et société chinoises (Beihang)","Chinese economy and society (Beihang)"),L("Un semestre d'études à Pékin","A semester of study in Beijing"),L("Cinq langues, dont l'arabe et le mandarin","Five languages, including Arabic and Mandarin")]},
  {ic:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',t:L("Données et outils","Data & tools"),l:[L("Python : SciPy, PyTorch, optimisation","Python: SciPy, PyTorch, optimisation"),L("MATLAB","MATLAB"),L("SQL","SQL"),L("LaTeX","LaTeX"),L("Pack Office","Microsoft Office")]}];
 const IC={fin:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6M15 8h5v5"/>',eco:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17"/>',struct:'<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',space:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/>',ai:'<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',nano:'<path d="M4 7h16M4 12h16M4 17h16M8 4v16M16 4v16"/>'};
+const PM={aile:L("INSA Lyon · 2026","INSA Lyon · 2026"),rotor:L("INSA Lyon · 2026","INSA Lyon · 2026"),portique:L("INSA Lyon · 2025-2026","INSA Lyon · 2025-2026"),lune:L("INSA Lyon · 2024-2025","INSA Lyon · 2024-2025"),rl:L("Beihang · 2026","Beihang · 2026"),adapt:L("Beihang · 2026","Beihang · 2026"),nano:L("Beihang · 2026","Beihang · 2026"),canon:L("Étude de cas · 2026","Case study · 2026"),epr2:L("Étude de cas · 2026","Case study · 2026"),ia:L("Analyse · 2026","Analysis · 2026"),dette:L("Analyse · 2026","Analysis · 2026"),surcap:L("Analyse · 2026","Analysis · 2026"),educ:L("Essai · Beihang · 2026","Essay · Beihang · 2026"),marche:L("Note · Beihang · 2026","Note · Beihang · 2026")};
 const DOMS=[
  {id:"struct",t:L("Structures et vibrations","Structures & vibrations"),p:L("Calcul, simulation et essais sur des structures qui vibrent.","Analysis, simulation and testing of vibrating structures."),pj:["aile","rotor","portique"]},
  {id:"space",t:L("Spatial","Space"),p:L("Mécanique orbitale et optimisation de trajectoire.","Orbital mechanics and trajectory optimisation."),pj:["lune"]},
@@ -520,24 +523,24 @@ const DOMS=[
  {id:"fin",t:L("Stratégie et finance","Strategy & finance"),p:L("Études de cas sur des marchés, des investissements industriels et le boom de l'IA.","Case studies on markets, industrial investment and the AI boom."),pj:["canon","epr2","ia"]},
  {id:"eco",t:L("Économie et société","Economics & society"),p:L("Analyses macroéconomiques et essais comparatifs sur la France, l'Europe et la Chine.","Macroeconomic analyses and comparative essays on France, Europe and China."),pj:["dette","surcap","educ","marche"]}];
 const PROJ={
- aile:{k:L("Projet INSA Lyon · équipe de 4 · février à juin 2026","INSA Lyon project · team of 4 · February to June 2026"),t:L("Atténuer les vibrations d'une aile d'avion","Damping the vibrations of an aircraft wing"),
+ aile:{n:L("Vibrations d'une aile d'avion","Aircraft wing vibrations"),k:L("Projet INSA Lyon · équipe de 4 · février à juin 2026","INSA Lyon project · team of 4 · February to June 2026"),t:L("Atténuer les vibrations d'une aile d'avion","Damping the vibrations of an aircraft wing"),
   p:L("Étude d'une maquette d'aile de 500 mm à trois niveaux : modèle analytique (poutre d'Euler-Bernoulli), éléments finis et essais. J'ai dimensionné en Python un amortisseur dynamique accordé sur le premier mode, puis nous avons vérifié son effet au marteau de choc.","A 500 mm wing model studied at three levels: analytical model (Euler-Bernoulli beam), finite elements and testing. I sized a tuned mass damper on the first mode in Python, then we checked its effect with impact-hammer tests."),
   f:[["137 mm · 11,5 g",L("tige et masse de l'amortisseur, calculées en Python","damper rod and mass, computed in Python")],["36,7 Hz",L("premier mode, modèle ANSYS d'environ 85 000 éléments","first mode, ANSYS model of about 85,000 elements")],["44 → 33 / 59 Hz",L("le pic de résonance mesuré se divise en deux pics plus faibles","the measured resonance peak splits into two lower peaks")]],
   g:["ANSYS Mechanical","Abaqus","Python · SciPy","DeweSoft"],d:[["docs/aile-rapport.pdf",L("Rapport","Report"),L("20 pages","20 pages")],["docs/aile-soutenance.pdf",L("Soutenance","Presentation"),L("24 diapositives","24 slides")]]},
- rotor:{k:L("Projet INSA Lyon · binôme · 2026","INSA Lyon project · pair · 2026"),t:L("Dynamique d'un banc de rotor","Dynamics of a rotor test rig"),
+ rotor:{n:L("Dynamique d'un banc de rotor","Rotor rig dynamics"),k:L("Projet INSA Lyon · binôme · 2026","INSA Lyon project · pair · 2026"),t:L("Dynamique d'un banc de rotor","Dynamics of a rotor test rig"),
   p:L("Modélisation par éléments finis d'un banc de rotor Spectra Quest sous INSARotor : diagramme de Campbell de 0 à 10 000 tr/min, déformées modales, réponse au balourd et influence de l'accouplement.","Finite element model of a Spectra Quest rotor rig in INSARotor: Campbell diagram from 0 to 10,000 rpm, mode shapes, unbalance response and influence of the coupling."),
   f:[[L("2 478 tr/min","2,478 rpm"),L("vitesse critique, 1er mode de flexion à 41,3 Hz","critical speed, first bending mode at 41.3 Hz")],[L("− 0,09 %","− 0.09 %"),L("effet de l'accouplement sur la vitesse critique","effect of the coupling on the critical speed")],[L("jusqu'à − 8,8 %","up to − 8.8 %"),L("sur les fréquences des modes 7 et 8","on the frequencies of modes 7 and 8")]],
   g:["INSARotor",L("Dynamique des rotors","Rotor dynamics"),L("Éléments finis","Finite elements")],d:[["docs/rotor-rapport.pdf",L("Rapport","Report"),L("12 pages","12 pages")]]},
- portique:{k:L("Projet INSA Lyon · équipe de 8 · 2025-2026","INSA Lyon project · team of 8 · 2025-2026"),t:L("Portique de levage de 150 tonnes","150-tonne lifting gantry"),
+ portique:{n:L("Portique de 150 tonnes","150-tonne gantry crane"),k:L("Projet INSA Lyon · équipe de 8 · 2025-2026","INSA Lyon project · team of 8 · 2025-2026"),t:L("Portique de levage de 150 tonnes","150-tonne lifting gantry"),
   p:L("Conception et dimensionnement d'un portique rotatif, du cahier des charges aux plans détaillés, avec calculs de charges et coefficients de sécurité selon les normes de levage.","Design and sizing of a rotating gantry, from specification to detailed drawings, with load calculations and safety factors under lifting standards."),
   f:[["150 t",L("charge de levage dimensionnée","rated lifting load")],[L("5 mois","5 months"),L("du cahier des charges aux plans","from specification to drawings")]],g:[L("Conception","Design"),L("Résistance des matériaux","Strength of materials"),L("Normes de levage","Lifting standards")],d:[]},
- lune:{k:L("Projet scientifique INSA Lyon · binôme · 2024-2025","INSA Lyon science project · pair · 2024-2025"),t:L("Trajectoire Terre-Lune économe en carburant","Fuel-efficient Earth-Moon transfer"),
+ lune:{n:L("Trajectoire Terre-Lune","Earth-Moon trajectory"),k:L("Projet scientifique INSA Lyon · binôme · 2024-2025","INSA Lyon science project · pair · 2024-2025"),t:L("Trajectoire Terre-Lune économe en carburant","Fuel-efficient Earth-Moon transfer"),
   p:L("Simulation sur 10 jours du problème à trois corps Terre-Lune-vaisseau en Python (Runge-Kutta), transfert de Hohmann et équation de Tsiolkovski, puis étude paramétrique de l'altitude et de l'impulsion spécifique.","10-day simulation of the Earth-Moon-spacecraft three-body problem in Python (Runge-Kutta), Hohmann transfer and Tsiolkovsky equation, then a parametric study of altitude and specific impulse."),
   f:[[L("10 jours","10 days"),L("de vol simulés","of flight simulated")],["500 km · 400 s",L("altitude et impulsion spécifique optimales","optimal altitude and specific impulse")]],g:["Python","Runge-Kutta",L("Mécanique orbitale","Orbital mechanics")],d:[["docs/terre-lune-rapport.pdf",L("Rapport","Report"),L("8 pages","8 pages")]]},
- rl:{k:L("Cours à Beihang · automne 2026","Beihang course · autumn 2026"),t:L("Apprentissage par renforcement","Reinforcement learning"),
+ rl:{n:L("Apprentissage par renforcement","Reinforcement learning"),k:L("Cours à Beihang · automne 2026","Beihang course · autumn 2026"),t:L("Apprentissage par renforcement","Reinforcement learning"),
   p:L("Trois algorithmes d'IA (DQN, REINFORCE, Actor-Critic) codés en PyTorch pour apprendre à garder un pendule inversé en équilibre, avec une étude d'ablation sur 5 graines.","Three AI algorithms (DQN, REINFORCE, Actor-Critic) coded in PyTorch to learn to balance an inverted pendulum, with an ablation study over 5 seeds."),
   f:[["192 / 200",L("score moyen du DQN sur 5 graines","average DQN score over 5 seeds")],["85 / 200",L("sans mémoire de rejeu : elle est décisive","without a replay buffer: it is decisive")],["350 / 500",L("score final de REINFORCE","final REINFORCE score")]],g:["Python","PyTorch","Gymnasium"],d:[["docs/ia-renforcement-rapport.pdf",L("Rapport de synthèse","Summary report"),L("5 pages","5 pages")]]},
- adapt:{k:L("Cours à Beihang · automne 2026","Beihang course · autumn 2026"),t:L("Commande adaptative","Adaptive control"),
+ adapt:{n:L("Commande adaptative","Adaptive control"),k:L("Cours à Beihang · automne 2026","Beihang course · autumn 2026"),t:L("Commande adaptative","Adaptive control"),
   p:L("Commande adaptative directe et indirecte, backstepping adaptatif et extension de régresseur, puis simulation MATLAB d'un suivi de trajectoire adaptatif sur un système masse-ressort-amortisseur.","Direct and indirect adaptive control, adaptive backstepping and regressor extension, then a MATLAB simulation of adaptive tracking on a mass-spring-damper system."),
   f:[],g:["MATLAB","Lyapunov","Backstepping"],d:[["docs/commande-adaptative-rapport.pdf",L("Devoir rendu (en anglais)","Submitted assignment (in English)"),L("8 pages","8 pages")]]},
  canon:{n:L("Canon contre ASML","Canon vs ASML"),k:L("Étude de cas · décembre 2026","Case study · December 2026"),t:L("Canon contre ASML : la nanoimpression peut-elle prendre des parts du marché de la lithographie ?","Canon vs ASML: can nanoimprint take share of the lithography market?"),
@@ -568,7 +571,7 @@ const PROJ={
   p:L("Note en anglais qui compare les deux modèles sur cinq points : propriété, rôle de l'État, direction politique, objectif et histoire.","Note in English comparing the two models on five points: ownership, the role of the State, political leadership, goals and history."),
   f:[["5",L("critères de comparaison","comparison criteria")],["1978 → 1992",L("de l'ouverture à l'« économie socialiste de marché »","from opening-up to the “socialist market economy”")]],
   g:[L("Économie","Economics"),L("Synthèse","Synthesis"),L("Rédaction en anglais","Writing in English")],d:[["docs/chine-economie-de-marche.pdf",L("Note (en anglais)","Note"),L("1 page","1 page")]]},
- nano:{k:L("Cours de micro et nanofabrication · Beihang · automne 2026","Micro & nanofabrication course · Beihang · autumn 2026"),t:L("Lithographie par nanoimpression","Nanoimprint lithography"),
+ nano:{n:L("Lithographie par nanoimpression","Nanoimprint lithography"),k:L("Cours de micro et nanofabrication · Beihang · automne 2026","Micro & nanofabrication course · Beihang · autumn 2026"),t:L("Lithographie par nanoimpression","Nanoimprint lithography"),
   p:L("Étude d'un procédé qui imprime des motifs de quelques nanomètres avec un tampon plutôt qu'avec la lumière. Rapport au format article scientifique : j'y modélise le remplissage du moule par un écoulement de compression (équation de Stefan) et compare la technologie à la lithographie EUV.","Study of a process that prints patterns of a few nanometres with a stamp instead of light. Written as a scientific paper: I model mould filling as a squeeze flow (Stefan's equation) and compare the technology with EUV lithography."),
   f:[["× 20 000",L("remplissage plus rapide avec une résine UV liquide","faster filling with a liquid UV resin")],["≈ 10×",L("moins cher qu'une machine EUV","cheaper than an EUV machine")]],g:[L("Microfabrication","Microfabrication"),L("Mécanique des fluides","Fluid mechanics"),L("Présentation en anglais","Talk in English")],d:[["docs/nanoimpression-rapport.pdf",L("Rapport (en anglais)","Report"),L("13 pages","13 pages")],["docs/nanoimpression-presentation.pdf",L("Présentation","Slides"),L("15 diapositives","15 slides")]]}};
 const EDU=[
@@ -581,7 +584,7 @@ const EXP=[
  {ic:"book",k:L("Enseignement","Teaching"),d:L("2023 – 2026","2023 – 2026"),t:L("Cours de soutien et tutorat","Tutoring"),p:L("Plus de 100 heures de mathématiques auprès de lycéens, et tutorat d'élèves ingénieurs en mécanique et en mathématiques, dont 26 heures à l'INSA Lyon.","Over 100 hours of maths tutoring for high-school students, plus tutoring of engineering students in mechanics and maths, including 26 hours at INSA Lyon."),g:[L("Pédagogie","Teaching"),L("Écoute","Listening"),L("Mathématiques","Maths")]}];
 const LG=[[L("Français","French"),5,L("Langue maternelle","Native")],[L("Arabe","Arabic"),5,L("Bilingue","Bilingual")],[L("Anglais","English"),4,L("Avancé","Advanced")],[L("Espagnol","Spanish"),3,L("Intermédiaire","Intermediate")],[L("Mandarin","Mandarin"),1,L("Débutant, en cours","Beginner, learning")]];
 const ME="z.arroud100@gmail.com";
-let lang="fr",data=null,ty="call",day=null,slot=null;
+let domF="all",lang="fr",data=null,ty="call",day=null,slot=null;
 try{const s=localStorage.getItem("za-lang");lang=s||((navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const loc=()=>lang==="fr"?"fr-FR":"en-GB";
@@ -590,12 +593,14 @@ function lists(){
  const ic=k=>`<i class="ico"><svg class="i" viewBox="0 0 24 24">${RIC[k]}</svg></i>`;
  $("#keys").innerHTML=KEYS.map(x=>`<div class="key">${ic(x.ic)}<small>${esc(x.k[lang])}</small><strong>${esc(x.v[lang])}</strong><span>${esc(x.s[lang])}</span></div>`).join("");
  $("#roles").innerHTML=ROLES.map(r=>`<article class="role">${ic(r.ic)}<b>${esc(r.t[lang])}</b><p>${esc(r.p[lang])}</p></article>`).join("");
- $("#steps").innerHTML=STEPS.map(([d,t])=>`<li><small>${esc(d[lang])}</small><b>${esc(t[lang])}</b></li>`).join("");
+ if($("#steps"))$("#steps").innerHTML=STEPS.map(([d,t])=>`<li><small>${esc(d[lang])}</small><b>${esc(t[lang])}</b></li>`).join("");
  $("#sectors").innerHTML=SECTORS.map(r=>`<span class="tag">${esc(r[lang])}</span>`).join("");
- $("#skills").innerHTML=SK.map(s=>`<article class="panel"><h3>${esc(s.t[lang])}</h3><ul>${s.l.map(x=>`<li>${esc(x[lang])}</li>`).join("")}</ul></article>`).join("");
+ if($("#skills"))$("#skills").innerHTML=SK.map(s=>`<article class="panel"><h3>${esc(s.t[lang])}</h3><ul>${s.l.map(x=>`<li>${esc(x[lang])}</li>`).join("")}</ul></article>`).join("");
  const tx=v=>typeof v==="string"?v:v[lang];
- $("#facets").innerHTML=FACETS.map(f=>`<div class="facet"><i><svg class="i" viewBox="0 0 24 24">${f.ic}</svg></i><b>${esc(f.t[lang])}</b><span class="fs">${esc(f.s[lang])}</span><span class="fp">${esc(f.p[lang])}</span></div>`).join("");
- $("#domains").innerHTML=DOMS.map(d=>`<article class="dom"><span class="dk"><i><svg class="i" viewBox="0 0 24 24">${IC[d.id]}</svg></i>${d.pj.length} ${lang==="fr"?(d.pj.length>1?"projets":"projet"):(d.pj.length>1?"projects":"project")}</span><h3>${esc(d.t[lang])}</h3><p>${esc(d.p[lang])}</p><ul>${d.pj.map(k=>`<li><button type="button" id="pj-${k}" data-pj="${k}">${esc(PROJ[k].t[lang])}<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ul></article>`).join("");
+ $("#facets").innerHTML=FACETS.map(f=>`<div class="facet"><i><svg class="i" viewBox="0 0 24 24">${f.ic}</svg></i><b>${esc(f.t[lang])}</b><span class="fs">${esc(f.s[lang])}</span></div>`).join("");
+ const all=DOMS.flatMap(d=>d.pj.map(k=>[k,d]));
+ $("#pfilt").innerHTML=[["all",L("Tous","All"),all.length],...DOMS.map(d=>[d.id,d.t,d.pj.length])].map(([id,t,n])=>`<button type="button" role="tab" aria-selected="${domF===id}" data-dom="${id}">${esc(t[lang])} <small>${n}</small></button>`).join("");
+ $("#pgrid").innerHTML=all.filter(([,d])=>domF==="all"||d.id===domF).map(([k,d])=>{const P=PROJ[k];return `<button type="button" class="pc" data-pj="${k}" title="${esc(d.t[lang])}"><i><svg class="i" viewBox="0 0 24 24">${IC[d.id]}</svg></i><span><b>${esc((P.n||P.t)[lang])}</b><span class="pk">${esc((PM[k]||P.k)[lang])}</span></span></button>`}).join("");
  $("#pdNav").innerHTML=DOMS.map(d=>`<span class="g">${esc(d.t[lang])}</span>`+d.pj.map(k=>`<button type="button" id="pn-${k}" data-goto="${k}">${esc((PROJ[k].n||PROJ[k].t)[lang])}</button>`).join("")).join("");
  $("#pdList").innerHTML=DOMS.flatMap(d=>d.pj).map(k=>{const P=PROJ[k];return `<article class="pj" id="p-${k}"><span class="kicker">${esc(P.k[lang])}</span><h3>${esc(P.t[lang])}</h3><p>${esc(P.p[lang])}</p>${P.f.length?`<div class="figs">${P.f.map(([n,l])=>`<div class="fig"><strong>${esc(tx(n))}</strong><span>${esc(l[lang])}</span></div>`).join("")}</div>`:""}<div class="tags">${P.g.map(g=>`<span class="tag">${esc(tx(g))}</span>`).join("")}</div>${P.d.length?`<div class="docs">${P.d.map(([u,n,pg],i)=>`<a class="btn ${i?"sec":"pri"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(n[lang])} <small>· ${esc(pg[lang])}</small></a>`).join("")}</div>`:`<p class="nodoc">${lang==="fr"?"Rapport non publié sur cette page.":"Report not published on this page."}</p>`}</article>`}).join("");
  $("#edu").innerHTML=EDU.map(x=>`<li${x.now?' class="now"':''}><div class="tc"><div class="top2"><span class="d">${esc(x.d[lang])}</span>${x.now?`<span class="badge">${lang==="fr"?"En ce moment":"Right now"}</span>`:""}</div><b>${esc(x.t[lang])}</b><span class="dg">${esc(x.g[lang])}</span><p>${esc(x.p[lang])}</p>${x.h?`<div class="hl"><span>${esc(x.h[lang])}</span></div>`:""}</div></li>`).join("");
@@ -613,7 +618,7 @@ function applyLang(){
 function status(){
  if(!data)return;
  if(data.available)$("#avail").textContent=data.available[lang];
- if(data.location)$("#where").textContent=data.location[lang];
+ if(data.location&&$("#where"))$("#where").textContent=data.location[lang];
  const u=new Date(data.updated);
  if(!isNaN(u))$("#upd").textContent=(lang==="fr"?"Page mise à jour le ":"Page updated on ")+u.toLocaleDateString(loc(),{day:"numeric",month:"long",year:"numeric"});
 }
@@ -650,6 +655,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.copy){copy(b.dataset.copy,b);return}
  if(b.id==="openProj"){openProj();return}
  if(b.dataset.pj){openProj(b.dataset.pj);return}
+ if(b.dataset.dom){domF=b.dataset.dom;lists();return}
  if(b.id==="closeProj"){$("#pdlg").close();return}
  if(b.dataset.goto){goProj(b.dataset.goto);return}
  if(b.id==="o-cp"){copy(msgText,b);return}
@@ -710,7 +716,7 @@ async function openDoc(url,title){
   const draw=async(c)=>{if(c.dataset.done)return;c.dataset.done=1;const pg=await doc.getPage(+c.dataset.n);const w=Math.min(VP.clientWidth-16,900)*Math.min(devicePixelRatio||1,2);const vp0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.max(w,600)/vp0.width});c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);c.style.aspectRatio=vp0.width+"/"+vp0.height;await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise};
   obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)draw(e.target)},{root:VP,rootMargin:"800px 0px"});
   for(let n=1;n<=doc.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=Math.round(v1.width);c.height=Math.round(v1.height);c.style.aspectRatio=v1.width+"/"+v1.height;c.setAttribute("aria-label",(fr()?"Page ":"Page ")+n);VP.appendChild(c);obs.observe(c)}
- }catch(err){if(my===tok)msg(fr()?"Impossible d'afficher ce document pour le moment. Écrivez-moi à z.arroud100@gmail.com et je vous l'envoie.":"This document can't be shown right now. Email me at z.arroud100@gmail.com and I'll send it.")}
+ }catch(err){if(my===tok)msg(fr()?"Impossible d'afficher ce document pour le moment. Écrivez-moi à contact@ziyadarroud.fr et je vous l'envoie.":"This document can't be shown right now. Email me at contact@ziyadarroud.fr and I'll send it.")}
 }
 document.getElementById("vdX").addEventListener("click",()=>V.close());
 V.addEventListener("close",()=>{tok++;if(obs)obs.disconnect();VP.replaceChildren()});

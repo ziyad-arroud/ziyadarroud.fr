@@ -124,23 +124,80 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cards .num{margin-top:auto;padding-top:24px;font-size:28px;font-weight:500;letter-spacing:-.035em}
 .cards .num small{display:block;font-size:14px;letter-spacing:0;font-weight:400;color:var(--mute);margin-top:4px}
 
-/* parcours */
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:48px}
-@media(max-width:880px){.cols{grid-template-columns:minmax(0,1fr)}}
-.cols h3{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:4px}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{padding:22px 0;border-top:1px solid var(--line)}
-.tl .d{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
-.tl b{display:block;font-size:18px;font-weight:600;letter-spacing:-.015em;margin-top:4px;line-height:1.35}
-.tl p{color:var(--mute);margin-top:6px;font-size:16px}
-.tl .hl{display:inline-flex;margin-top:10px;font-size:13.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
-.langs{display:grid;gap:16px;margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
-.lg{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:18px;align-items:center;font-size:16px}
-.lg>b{font-weight:500}
-.lg i{display:block;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.lg i b{display:block;height:100%;background:var(--ink)}
-.lg span{color:var(--mute);font-size:15px}
-@media(max-width:540px){.lg{grid-template-columns:96px minmax(0,1fr)}.lg span{grid-column:2;margin-top:-10px}}
+/* recherche v2 */
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.ico svg{width:19px;height:19px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+@media(max-width:900px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.key{background:var(--card);border-radius:20px;padding:22px}
+.key small{display:block;margin-top:18px;font-size:13.5px;color:var(--mute)}
+.key strong{display:block;font-size:clamp(19px,1.9vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:3px}
+.key span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.4}
+@media(max-width:560px){.keys{grid-template-columns:minmax(0,1fr);gap:10px}.key{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;padding:18px 20px}.key .ico{grid-row:span 3}.key small{margin-top:0}}
+.sub{margin-top:clamp(44px,5vw,64px);display:flex;align-items:baseline;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+.sub h3{font-size:clamp(21px,2.2vw,25px);letter-spacing:-.02em}
+.sub p{font-size:15.5px;color:var(--mute)}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.roles{grid-template-columns:minmax(0,1fr)}}
+.role{background:var(--card);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.role b{font-size:17.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-top:10px}
+.role p{font-size:15px;color:var(--mute);line-height:1.5}
+.sectors{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:18px}
+.sectors>span{font-size:14px;color:var(--mute);font-weight:500}
+.next{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(44px,5vw,64px);border-radius:28px;padding:clamp(28px,4vw,48px);color:var(--ink);background:radial-gradient(700px 380px at 100% 0%,rgba(59,110,220,.28),transparent 65%),#0b0d12}
+@media(max-width:880px){.next{grid-template-columns:minmax(0,1fr)}}
+.next h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.025em;margin-top:8px}
+.next .nx-l>p{color:var(--mute);margin-top:12px;max-width:520px}
+.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps li{position:relative;padding-top:24px}
+.steps li::before{content:"";position:absolute;top:2px;left:0;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+.steps li::after{content:"";position:absolute;top:7px;left:22px;right:-4px;height:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps small{display:block;font-size:13px;color:var(--mute)}
+.steps b{display:block;font-size:15.5px;font-weight:600;margin-top:2px;line-height:1.35}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr);gap:4px}.steps li{padding:0 0 14px 24px}.steps li::before{top:6px}.steps li::after{top:20px;bottom:0;left:4px;right:auto;width:1px;height:auto;display:block}.steps li:last-child::after{display:none}}
+.nx-r{display:grid;gap:10px}
+.nx-r .kicker{margin-bottom:4px}
+.nx-r .btn{justify-content:space-between;width:100%;background:rgba(255,255,255,.04)}
+.nx-r .note{margin-top:2px}
+
+/* parcours v2 */
+.sh{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;line-height:1.4;margin:clamp(40px,5vw,60px) 0 18px}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.track::before{content:"";position:absolute;top:6px;left:24px;right:24px;height:2px;background:var(--line)}
+.track li{position:relative;padding-top:32px;display:flex}
+.track li::before{content:"";position:absolute;top:0;left:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);box-sizing:border-box}
+.track li.now::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+.tc{background:var(--alt);border-radius:22px;padding:24px;width:100%;display:flex;flex-direction:column}
+.tc .top2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tc .d{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.badge{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.tc b{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-top:10px}
+.tc .dg{font-size:15px;color:var(--ink2);margin-top:2px}
+.tc p{color:var(--mute);margin-top:10px;font-size:15px;line-height:1.5}
+.tc .hl{align-self:flex-start;margin-top:auto;padding-top:16px}
+.tc .hl span{display:inline-flex;font-size:13px;font-weight:500;padding:6px 11px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink2);line-height:1.35}
+@media(max-width:880px){.track{grid-template-columns:minmax(0,1fr)}.track::before{top:4px;bottom:20px;left:6px;right:auto;width:2px;height:auto}.track li{padding:0 0 0 32px}.track li::before{top:26px;left:0}}
+.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.xp{grid-template-columns:minmax(0,1fr)}}
+.xc{background:var(--alt);border-radius:22px;padding:24px;display:flex;flex-direction:column}
+.xc .xh{display:flex;align-items:center;gap:12px}
+.xc .xh span{display:flex;flex-direction:column;font-size:13.5px;color:var(--mute);line-height:1.35}
+.xc .xh span em{font-style:normal;font-weight:600;color:var(--ink2)}
+.xc b{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin-top:18px}
+.xc p{color:var(--mute);margin-top:8px;font-size:15px;line-height:1.5}
+.xc .tags{margin-top:auto;padding-top:18px}
+.xc .tag{font-size:13px;padding:5px 10px}
+.langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.langs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lg{background:var(--alt);border-radius:18px;padding:18px 20px}
+.lg>b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.lg>span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.dots{display:flex;gap:5px;margin-top:14px}
+.dots i{width:100%;max-width:26px;height:5px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--acc)}
 
 /* contact */
 .cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:16px;margin-top:48px;align-items:start}
@@ -299,27 +356,23 @@ footer.dark{border-top:1px solid #1d2230}
 <section class="band alt" id="recherche"><div class="wrap">
  <h2 data-t="h2a">Ce que je recherche</h2>
  <p class="lead" data-t="leadA">Un premier pas en entreprise qui mène à un vrai poste : un stage exigeant, avec des clients, des chiffres et des décisions, et la perspective d'un CDI.</p>
- <div class="seek">
-  <article class="panel">
-   <span class="kicker" data-t="k1">Priorité</span>
-   <h3 data-t="s1t">Stage de fin d'études · 6 mois · dès février 2027</h3>
-   <dl class="rows">
-    <div class="row"><dt data-t="r1">Postes</dt><dd class="tags" id="roles"></dd></div>
-    <div class="row"><dt data-t="r2">Secteurs</dt><dd class="tags" id="sectors"></dd></div>
-    <div class="row"><dt data-t="r3">Lieu</dt><dd data-t="r3v">Paris et Île-de-France en priorité, ouvert au reste de la France</dd></div>
-    <div class="row"><dt data-t="r4">Cadre</dt><dd data-t="r4v">Convention de stage INSA Lyon, diplôme d'ingénieur obtenu en 2027</dd></div>
-   </dl>
-  </article>
-  <article class="panel" id="cv">
-   <span class="kicker" data-t="k2">Ensuite</span>
-   <h3 data-t="s2t">Premier emploi en CDI</h3>
-   <p style="margin-top:14px;color:var(--mute)" data-t="s2p">Je suis ouvert à un CDI à l'issue du stage, à partir de l'été 2027, dans un rôle qui relie la technique et le client.</p>
-   <div class="cvs">
-    <a class="btn sec" href="cv/CV_Ziyad_Arroud_Ingenieur_affaires.pdf" target="_blank" rel="noopener"><span data-t="cv1">CV ingénieur d'affaires</span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
-    <a class="btn sec" href="cv/CV_Ziyad_Arroud_Simulation.pdf" target="_blank" rel="noopener"><span data-t="cv2">CV calcul et simulation</span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
-   </div>
+ <div class="keys" id="keys"></div>
+ <div class="sub"><h3 data-t="rolesH">Les postes qui m'intéressent</h3><p data-t="rolesP">Un point commun : relier la technique, les chiffres et le client.</p></div>
+ <div class="roles" id="roles"></div>
+ <div class="sectors"><span data-t="r2">Secteurs</span><div class="tags" id="sectors"></div></div>
+ <div class="next dark" id="cv">
+  <div class="nx-l">
+   <span class="kicker" data-t="k2">Et ensuite</span>
+   <h3 data-t="s2t">Un premier emploi en CDI</h3>
+   <p data-t="s2p">Je suis ouvert à un CDI à l'issue du stage, à partir de l'été 2027, dans un rôle qui relie la technique et le client.</p>
+   <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="nx-r">
+   <span class="kicker" data-t="cvH">Mes CV</span>
+   <a class="btn sec" href="cv/CV_Ziyad_Arroud_Ingenieur_affaires.pdf" target="_blank" rel="noopener"><span data-t="cv1">CV ingénieur d'affaires</span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+   <a class="btn sec" href="cv/CV_Ziyad_Arroud_Simulation.pdf" target="_blank" rel="noopener"><span data-t="cv2">CV calcul et simulation</span><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
    <p class="note" data-t="cvNote">CV au format PDF, en français.</p>
-  </article>
+  </div>
  </div>
 </div></section>
 
@@ -338,10 +391,12 @@ footer.dark{border-top:1px solid #1d2230}
 
 <section class="band" id="parcours"><div class="wrap">
  <h2 data-t="h2d">Parcours</h2>
- <div class="cols">
-  <div><h3 data-t="edu">Formation</h3><ul class="tl" id="edu"></ul></div>
-  <div><h3 data-t="exp">Expériences et engagement</h3><ul class="tl" id="exp"></ul></div>
- </div>
+ <p class="lead" data-t="leadD">Une formation d'ingénieur exigeante, complétée par l'entreprise, l'enseignement et la vie associative.</p>
+ <h3 class="sh" data-t="edu">Formation</h3>
+ <ol class="track" id="edu"></ol>
+ <h3 class="sh" data-t="exp">Expériences et engagement</h3>
+ <div class="xp" id="exp"></div>
+ <h3 class="sh" data-t="lgH">Langues</h3>
  <div class="langs" id="langs"></div>
 </div></section>
 
@@ -422,12 +477,12 @@ svgK:"INSA Lyon project · 2026",svgT:"Aircraft wing under vibration",svgMode:"M
 f1n:"6 months",f1:"end-of-studies internship from February 2027",f2:"languages: French, Arabic, English, Spanish, Mandarin",f3:"of maths and mechanics tutoring given",f4n:"2 schools",f4:"INSA Lyon and Beihang, in Beijing",
 h2a:"What I'm looking for",leadA:"A first step in a company that leads to a real job: a demanding internship with clients, numbers and decisions, and the prospect of a permanent position.",
 k1:"Priority",s1t:"End-of-studies internship · 6 months · from February 2027",r1:"Roles",r2:"Sectors",r3:"Location",r3v:"Paris and Île-de-France first, open to the rest of France",r4:"Framework",r4v:"INSA Lyon internship agreement, engineering degree awarded in 2027",
-k2:"Next",s2t:"First permanent job",s2p:"I'm open to a permanent contract (CDI) after the internship, from summer 2027, in a role that links engineering and clients.",cv1:"Business engineer CV",cv2:"Analysis & simulation CV",cvNote:"PDF CVs, in French.",
+k2:"And then",s2t:"A first permanent job",s2p:"I'm open to a permanent contract (CDI) after the internship, from summer 2027, in a role that links engineering and clients.",cv1:"Business engineer CV",cv2:"Analysis & simulation CV",cvNote:"PDF CVs, in French.",
 h2b:"What I bring",leadB:"A solid engineering education, the habit of explaining and persuading, and a genuine curiosity for economics and other cultures.",
 h2c:"Projects",leadC:"From structures to artificial intelligence: an overview of what I have worked on.",seeProj:"See projects and reports",pdK:"Portfolio",pdT:"Projects and reports",
 p0k:"INSA Lyon project · team of 4 · February to June 2026",p0t:"Damping the vibrations of an aircraft wing",p0p:"We studied a 500 mm wing model at three levels: analytical model (Euler-Bernoulli beam), finite elements and testing. I sized a tuned mass damper on the first mode in Python, then we checked its effect with impact-hammer tests.",
 p0a:"damper rod and mass, computed in Python",p0b:"first mode predicted by the ANSYS model of about 85,000 elements",p0c:"the measured resonance peak disappears and splits into two lower peaks",
-h2d:"Background",edu:"Education",exp:"Experience and involvement",
+h2d:"Background",leadD:"A demanding engineering education, rounded out by work in a company, teaching and student associations.",lgH:"Languages",rolesH:"Roles I'm interested in",rolesP:"What they share: linking engineering, numbers and clients.",cvH:"My CVs",edu:"Education",exp:"Experience and involvement",
 h2e:"Let's talk",leadE:"Pick a slot for a call or a video meeting, or leave me a message. I'll get back to you quickly.",
 w1:"E-mail",w2:"Professional e-mail",w3:"Phone and WhatsApp",w4:"Message on WhatsApp",w4v:"Best while I'm in Beijing",copy:"Copy",
 bt:"Suggest a meeting",tyCall:"Call",tyVisio:"Video",tyMsg:"Message",labDay:"Day",labTime:"Time (30 minutes)",labYou:"Your details",
@@ -440,7 +495,16 @@ const FACETS=[
  {ic:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',t:L("Données et IA","Data & AI"),s:L("Python, PyTorch, MATLAB","Python, PyTorch, MATLAB"),p:L("Agent d'IA par renforcement codé en PyTorch","Reinforcement-learning agent coded in PyTorch")},
  {ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',t:L("Business et clients","Business & clients"),s:L("Écouter, convaincre, expliquer","Listen, persuade, explain"),p:L("Clients chez Audi, sponsors pour EUROAVIA, plus de 100 h de cours donnés","Customers at Audi, sponsors for EUROAVIA, over 100 hours of tutoring")},
  {ic:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.7 2.6 14.3 0 17M12 3.5c-2.6 2.7-2.6 14.3 0 17"/>',t:L("Stratégie et finance","Strategy & finance"),s:L("Marchés, investissements, international","Markets, investment, international"),p:L("Études Canon contre ASML, EPR2, dette française et bulle de l'IA","Studies on Canon vs ASML, EPR2, French public debt and the AI bubble")}];
-const ROLES=[L("Ingénieur d'affaires","Business engineer"),L("Consultant (stratégie, management, ingénierie)","Consultant (strategy, management, engineering)"),L("Analyste en banque et finance","Banking & finance analyst"),L("Ingénieur calcul et simulation","Analysis & simulation engineer")];
+const RIC={doc:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12.5h6M9.5 16h6"/>',time:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',pin:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',biz:'<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>',cons:'<path d="M4 19.5h16M7 16v-4M12 16V7.5M17 16v-6.5"/>',fin:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6M15 8h5v5"/>',sim:'<path d="M12 4l8 14H4z"/><path d="M8 11h8M12 4v14M8 11l4 7 4-7"/>',tool:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.3-.7-.7-2.3z"/>',book:'<path d="M4 5.5h5.5A2.5 2.5 0 0 1 12 8v11.5a2 2 0 0 0-2-2H4zM20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11.5a2 2 0 0 1 2-2h6z"/>',team:'<circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 6M17.5 19a5.5 5.5 0 0 0-2.5-4.6"/>'};
+const KEYS=[{ic:"doc",k:L("Contrat","Contract"),v:L("Stage de fin d'études","End-of-studies internship"),s:L("Convention INSA Lyon","INSA Lyon internship agreement")},
+ {ic:"time",k:L("Durée","Length"),v:L("6 mois","6 months"),s:L("Diplôme d'ingénieur en 2027","Engineering degree in 2027")},
+ {ic:"cal",k:L("Début","Start"),v:L("Février 2027","February 2027"),s:L("De retour de Pékin mi-janvier","Back from Beijing in mid-January")},
+ {ic:"pin",k:L("Lieu","Location"),v:L("Paris et Île-de-France","Paris & Île-de-France"),s:L("Ouvert au reste de la France","Open to the rest of France")}];
+const ROLES=[{ic:"biz",t:L("Ingénieur d'affaires","Business engineer"),p:L("Développer des clients industriels, recruter et accompagner des ingénieurs consultants.","Win industrial clients, then recruit and support engineering consultants.")},
+ {ic:"cons",t:L("Consultant","Consultant"),p:L("Stratégie, management ou ingénierie : structurer un problème, le chiffrer et aider à décider.","Strategy, management or engineering: structure a problem, put numbers on it and help decide.")},
+ {ic:"fin",t:L("Analyste en banque et finance","Banking & finance analyst"),p:L("Analyser des entreprises et des marchés, construire des modèles financiers.","Analyse companies and markets, build financial models.")},
+ {ic:"sim",t:L("Ingénieur calcul et simulation","Analysis & simulation engineer"),p:L("Éléments finis et dynamique des structures, pour l'aéronautique et l'énergie.","Finite elements and structural dynamics, for aerospace and energy.")}];
+const STEPS=[[L("Février 2027","February 2027"),L("Début du stage","Internship starts")],[L("2027","2027"),L("Diplôme d'ingénieur","Engineering degree")],[L("Dès l'été 2027","From summer 2027"),L("Premier CDI","First permanent job")]];
 const SECTORS=[L("Conseil","Consulting"),L("Banque et finance","Banking & finance"),L("Aéronautique et spatial","Aerospace"),L("Énergie et industrie","Energy & industry")];
 const SK=[
  {ic:'<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>',t:L("Ingénierie et simulation","Engineering & simulation"),l:[L("Éléments finis : ANSYS Mechanical, Abaqus","Finite elements: ANSYS Mechanical, Abaqus"),L("Dynamique des structures et analyse modale","Structural dynamics and modal analysis"),L("Calcul et dimensionnement des structures","Structural design and sizing"),L("Essais vibratoires : marteau de choc, DeweSoft","Vibration testing: impact hammer, DeweSoft"),L("Conception mécanique : SolidWorks","Mechanical design: SolidWorks")]},
@@ -508,14 +572,14 @@ const PROJ={
   p:L("Étude d'un procédé qui imprime des motifs de quelques nanomètres avec un tampon plutôt qu'avec la lumière. Rapport au format article scientifique : j'y modélise le remplissage du moule par un écoulement de compression (équation de Stefan) et compare la technologie à la lithographie EUV.","Study of a process that prints patterns of a few nanometres with a stamp instead of light. Written as a scientific paper: I model mould filling as a squeeze flow (Stefan's equation) and compare the technology with EUV lithography."),
   f:[["× 20 000",L("remplissage plus rapide avec une résine UV liquide","faster filling with a liquid UV resin")],["≈ 10×",L("moins cher qu'une machine EUV","cheaper than an EUV machine")]],g:[L("Microfabrication","Microfabrication"),L("Mécanique des fluides","Fluid mechanics"),L("Présentation en anglais","Talk in English")],d:[["docs/nanoimpression-rapport.pdf",L("Rapport (en anglais)","Report"),L("13 pages","13 pages")],["docs/nanoimpression-presentation.pdf",L("Présentation","Slides"),L("15 diapositives","15 slides")]]}};
 const EDU=[
- {d:L("2024 – 2027","2024 – 2027"),t:L("INSA Lyon · Diplôme d'ingénieur en génie mécanique","INSA Lyon · Master's-level engineering degree, mechanical engineering"),p:L("Spécialité mécanique et dynamique des structures.","Specialisation in mechanics and structural dynamics."),h:L("25e mondial en génie mécanique au classement de Shanghai 2024","25th worldwide in mechanical engineering, Shanghai ranking 2024")},
- {d:L("Sept. 2026 – janv. 2027","Sept. 2026 – Jan. 2027"),t:L("Université de Beihang, Pékin · Échange académique","Beihang University, Beijing · Academic exchange"),p:L("Cours en anglais : robotique, apprentissage par renforcement, mécanique orbitale, contrôle intelligent, systèmes non linéaires.","Courses in English: robotics, reinforcement learning, orbital mechanics, intelligent control, nonlinear systems."),h:L("1re mondiale en ingénierie aérospatiale au classement de Shanghai","No. 1 worldwide in aerospace engineering, Shanghai ranking")},
- {d:L("2022 – 2024","2022 – 2024"),t:L("Classe préparatoire aux grandes écoles","Preparatory classes for the grandes écoles"),p:L("Mathématiques et physique intensives ; concours X/ENS, Mines-Ponts, Centrale, CCP.","Intensive maths and physics; X/ENS, Mines-Ponts, Centrale and CCP entrance exams.")}];
+ {d:L("2022 – 2024","2022 – 2024"),t:L("Classe préparatoire","Preparatory classes"),g:L("Maths et physique intensives","Intensive maths and physics"),p:L("Préparation aux concours des grandes écoles : X/ENS, Mines-Ponts, Centrale, CCP.","Preparation for the grandes écoles entrance exams: X/ENS, Mines-Ponts, Centrale, CCP.")},
+ {d:L("2024 – 2027","2024 – 2027"),t:L("INSA Lyon","INSA Lyon"),g:L("Diplôme d'ingénieur en génie mécanique","Master's-level engineering degree, mechanical engineering"),p:L("Spécialité mécanique et dynamique des structures.","Specialisation in mechanics and structural dynamics."),h:L("25e mondial en génie mécanique, classement de Shanghai 2024","25th worldwide in mechanical engineering, Shanghai ranking 2024")},
+ {d:L("Sept. 2026 – janv. 2027","Sept. 2026 – Jan. 2027"),t:L("Université de Beihang, Pékin","Beihang University, Beijing"),g:L("Échange académique","Academic exchange"),p:L("Cours en anglais : robotique, apprentissage par renforcement, mécanique orbitale, contrôle intelligent, systèmes non linéaires.","Courses in English: robotics, reinforcement learning, orbital mechanics, intelligent control, nonlinear systems."),h:L("1re mondiale en ingénierie aérospatiale, classement de Shanghai","No. 1 worldwide in aerospace engineering, Shanghai ranking"),now:1}];
 const EXP=[
- {d:L("Juin – août 2025","June – Aug. 2025"),t:L("Audi · Stage en mécanique","Audi · Mechanical internship"),p:L("Deux mois au pôle mécanique (diagnostics, entretien, contrôles qualité), puis deux semaines auprès des conseillers clients.","Two months in the workshop (diagnostics, maintenance, quality checks), then two weeks with customer advisers.")},
- {d:L("2023 – 2026","2023 – 2026"),t:L("Cours de soutien et tutorat","Tutoring"),p:L("Plus de 100 heures de mathématiques auprès de lycéens, et tutorat d'élèves ingénieurs en mécanique et en mathématiques, dont 26 heures à l'INSA Lyon.","Over 100 hours of maths tutoring for high-school students, plus tutoring of engineering students in mechanics and maths, including 26 hours at INSA Lyon.")},
- {d:L("2024 – 2025","2024 – 2025"),t:L("EUROAVIA Lyon · Coordinateur sponsors","EUROAVIA Lyon · Sponsorship coordinator"),p:L("Recherche de partenaires pour l'association étudiante d'aérospatiale ; membre du club de fusées expérimentales CLES-FACIL ; vice-président de l'association ACEIMI de l'INSA Lyon.","Partner prospecting for the student aerospace association; member of the CLES-FACIL experimental rocket club; vice-president of the ACEIMI student association at INSA Lyon.")}];
-const LG=[[L("Français","French"),100,L("Langue maternelle","Native")],[L("Arabe","Arabic"),95,L("Bilingue","Bilingual")],[L("Anglais","English"),80,L("Avancé","Advanced")],[L("Espagnol","Spanish"),55,L("Intermédiaire","Intermediate")],[L("Mandarin","Mandarin"),20,L("Débutant, en cours","Beginner, learning")]];
+ {ic:"tool",k:L("Stage","Internship"),d:L("Juin – août 2025","June – Aug. 2025"),t:L("Audi","Audi"),p:L("Deux mois au pôle mécanique (diagnostics, entretien, contrôles qualité), puis deux semaines auprès des conseillers clients.","Two months in the workshop (diagnostics, maintenance, quality checks), then two weeks with customer advisers."),g:[L("Diagnostic","Diagnostics"),L("Qualité","Quality"),L("Relation client","Customer relations")]},
+ {ic:"team",k:L("Associations","Student associations"),d:L("2024 – 2025","2024 – 2025"),t:L("EUROAVIA Lyon · Coordinateur sponsors","EUROAVIA Lyon · Sponsorship coordinator"),p:L("Recherche de partenaires pour l'association étudiante d'aérospatiale. Membre du club de fusées CLES-FACIL et vice-président de l'association ACEIMI de l'INSA Lyon.","Partner prospecting for the student aerospace association. Member of the CLES-FACIL rocket club and vice-president of the ACEIMI student association at INSA Lyon."),g:[L("Prospection","Prospecting"),L("Partenariats","Partnerships"),L("Animation d'équipe","Team leadership")]},
+ {ic:"book",k:L("Enseignement","Teaching"),d:L("2023 – 2026","2023 – 2026"),t:L("Cours de soutien et tutorat","Tutoring"),p:L("Plus de 100 heures de mathématiques auprès de lycéens, et tutorat d'élèves ingénieurs en mécanique et en mathématiques, dont 26 heures à l'INSA Lyon.","Over 100 hours of maths tutoring for high-school students, plus tutoring of engineering students in mechanics and maths, including 26 hours at INSA Lyon."),g:[L("Pédagogie","Teaching"),L("Écoute","Listening"),L("Mathématiques","Maths")]}];
+const LG=[[L("Français","French"),5,L("Langue maternelle","Native")],[L("Arabe","Arabic"),5,L("Bilingue","Bilingual")],[L("Anglais","English"),4,L("Avancé","Advanced")],[L("Espagnol","Spanish"),3,L("Intermédiaire","Intermediate")],[L("Mandarin","Mandarin"),1,L("Débutant, en cours","Beginner, learning")]];
 const ME="z.arroud100@gmail.com";
 let lang="fr",data=null,ty="call",day=null,slot=null;
 try{const s=localStorage.getItem("za-lang");lang=s||((navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en")}catch(e){lang=(navigator.language||"fr").toLowerCase().startsWith("fr")?"fr":"en"}
@@ -523,7 +587,10 @@ const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>
 const loc=()=>lang==="fr"?"fr-FR":"en-GB";
 const myTz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Paris";
 function lists(){
- $("#roles").innerHTML=ROLES.map(r=>`<span class="tag">${esc(r[lang])}</span>`).join("");
+ const ic=k=>`<i class="ico"><svg class="i" viewBox="0 0 24 24">${RIC[k]}</svg></i>`;
+ $("#keys").innerHTML=KEYS.map(x=>`<div class="key">${ic(x.ic)}<small>${esc(x.k[lang])}</small><strong>${esc(x.v[lang])}</strong><span>${esc(x.s[lang])}</span></div>`).join("");
+ $("#roles").innerHTML=ROLES.map(r=>`<article class="role">${ic(r.ic)}<b>${esc(r.t[lang])}</b><p>${esc(r.p[lang])}</p></article>`).join("");
+ $("#steps").innerHTML=STEPS.map(([d,t])=>`<li><small>${esc(d[lang])}</small><b>${esc(t[lang])}</b></li>`).join("");
  $("#sectors").innerHTML=SECTORS.map(r=>`<span class="tag">${esc(r[lang])}</span>`).join("");
  $("#skills").innerHTML=SK.map(s=>`<article class="panel"><h3>${esc(s.t[lang])}</h3><ul>${s.l.map(x=>`<li>${esc(x[lang])}</li>`).join("")}</ul></article>`).join("");
  const tx=v=>typeof v==="string"?v:v[lang];
@@ -531,9 +598,9 @@ function lists(){
  $("#domains").innerHTML=DOMS.map(d=>`<article class="dom"><span class="dk"><i><svg class="i" viewBox="0 0 24 24">${IC[d.id]}</svg></i>${d.pj.length} ${lang==="fr"?(d.pj.length>1?"projets":"projet"):(d.pj.length>1?"projects":"project")}</span><h3>${esc(d.t[lang])}</h3><p>${esc(d.p[lang])}</p><ul>${d.pj.map(k=>`<li><button type="button" id="pj-${k}" data-pj="${k}">${esc(PROJ[k].t[lang])}<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></li>`).join("")}</ul></article>`).join("");
  $("#pdNav").innerHTML=DOMS.map(d=>`<span class="g">${esc(d.t[lang])}</span>`+d.pj.map(k=>`<button type="button" id="pn-${k}" data-goto="${k}">${esc((PROJ[k].n||PROJ[k].t)[lang])}</button>`).join("")).join("");
  $("#pdList").innerHTML=DOMS.flatMap(d=>d.pj).map(k=>{const P=PROJ[k];return `<article class="pj" id="p-${k}"><span class="kicker">${esc(P.k[lang])}</span><h3>${esc(P.t[lang])}</h3><p>${esc(P.p[lang])}</p>${P.f.length?`<div class="figs">${P.f.map(([n,l])=>`<div class="fig"><strong>${esc(tx(n))}</strong><span>${esc(l[lang])}</span></div>`).join("")}</div>`:""}<div class="tags">${P.g.map(g=>`<span class="tag">${esc(tx(g))}</span>`).join("")}</div>${P.d.length?`<div class="docs">${P.d.map(([u,n,pg],i)=>`<a class="btn ${i?"sec":"pri"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(n[lang])} <small>· ${esc(pg[lang])}</small></a>`).join("")}</div>`:`<p class="nodoc">${lang==="fr"?"Rapport non publié sur cette page.":"Report not published on this page."}</p>`}</article>`}).join("");
- const tl=a=>a.map(x=>`<li><span class="d">${esc(x.d[lang])}</span><b>${esc(x.t[lang])}</b><p>${esc(x.p[lang])}</p>${x.h?`<span class="hl">${esc(x.h[lang])}</span>`:""}</li>`).join("");
- $("#edu").innerHTML=tl(EDU);$("#exp").innerHTML=tl(EXP);
- $("#langs").innerHTML=LG.map(([n,v,l])=>`<div class="lg"><b>${esc(n[lang])}</b><i><b style="width:${v}%"></b></i><span>${esc(l[lang])}</span></div>`).join("");
+ $("#edu").innerHTML=EDU.map(x=>`<li${x.now?' class="now"':''}><div class="tc"><div class="top2"><span class="d">${esc(x.d[lang])}</span>${x.now?`<span class="badge">${lang==="fr"?"En ce moment":"Right now"}</span>`:""}</div><b>${esc(x.t[lang])}</b><span class="dg">${esc(x.g[lang])}</span><p>${esc(x.p[lang])}</p>${x.h?`<div class="hl"><span>${esc(x.h[lang])}</span></div>`:""}</div></li>`).join("");
+ $("#exp").innerHTML=EXP.map(x=>`<article class="xc"><div class="xh">${ic(x.ic)}<span><em>${esc(x.k[lang])}</em>${esc(x.d[lang])}</span></div><b>${esc(x.t[lang])}</b><p>${esc(x.p[lang])}</p><div class="tags">${x.g.map(g=>`<span class="tag">${esc(g[lang])}</span>`).join("")}</div></article>`).join("");
+ $("#langs").innerHTML=LG.map(([n,v,l])=>`<div class="lg"><b>${esc(n[lang])}</b><span>${esc(l[lang])}</span><div class="dots" role="img" aria-label="${v}/5">${[1,2,3,4,5].map(i=>`<i${i<=v?' class="on"':''}></i>`).join("")}</div></div>`).join("");
 }
 function applyLang(){
  document.documentElement.lang=lang;
